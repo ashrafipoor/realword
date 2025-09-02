@@ -1,5 +1,5 @@
 import apiClient from "@/lib/apiClient";
-import { Article, ArticlesResponse, CreateArticleData, GetPostsParams } from "../types";
+import { Article, ArticlesResponse,  GetPostsParams } from "../types";
 import { mockPosts } from "./mockData";
 
 export const getPosts = async (params: GetPostsParams): Promise<ArticlesResponse> => {

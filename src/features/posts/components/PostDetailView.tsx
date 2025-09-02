@@ -6,7 +6,7 @@ import { Avatar, Box, Chip, Divider, Stack, Typography, CircularProgress, Button
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 export default function PostDetailView({ article }: { article: Article }) {
-    // ✅ Guard Clause: If article doesn't exist yet, show a loading spinner.
+    const router = useRouter();
     if (!article) {
         return (
             <Box sx={{ display: 'flex', justifyContent: 'center', my: 10 }}>
@@ -14,7 +14,6 @@ export default function PostDetailView({ article }: { article: Article }) {
             </Box>
         );
     }
-const router = useRouter(); 
     return (
         <Box>
             <Button
@@ -22,7 +21,7 @@ const router = useRouter();
                 onClick={() => router.back()}
                 sx={{ mb: 3 }}
             >
-Return            </Button>
+                Return            </Button>
             <Typography variant="h3" component="h1" gutterBottom sx={{ fontWeight: 'bold', fontSize: '2.2rem' }}>
                 {article.title}
             </Typography>

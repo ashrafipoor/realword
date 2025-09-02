@@ -37,7 +37,7 @@ export default function PaginatedPostList({ initialPosts, initialTotalCount }: P
           setPosts(response.articles);
           setPageCount(Math.ceil(response.articlesCount / PAGE_SIZE));
         } catch (err) {
-          setError('خطا در بارگذاری مقالات.');
+          setError('خطا در بارگذاری مقالات.'+err);
         } finally {
           setIsLoading(false);
         }
