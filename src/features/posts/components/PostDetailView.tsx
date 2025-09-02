@@ -21,7 +21,7 @@ export default function PostDetailView({ article }: { article: Article }) {
                 onClick={() => router.back()}
                 sx={{ mb: 3 }}
             >
-                Return            </Button>
+                Back to Posts            </Button>
             <Typography variant="h3" component="h1" gutterBottom sx={{ fontWeight: 'bold', fontSize: '2.2rem' }}>
                 {article.title}
             </Typography>
