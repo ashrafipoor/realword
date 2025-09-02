@@ -1,9 +1,9 @@
 import apiClient from "@/lib/apiClient";
-import { Article, ArticlesResponse,  GetPostsParams } from "../types";
+import { Article, ArticlesResponse, GetPostsParams } from "../types";
 import { mockPosts } from "./mockData";
 
 export const getPosts = async (params: GetPostsParams): Promise<ArticlesResponse> => {
-if (process.env.NEXT_PUBLIC_USE_MOCK_DATA === 'true') {
+  if (process.env.NEXT_PUBLIC_USE_MOCK_DATA === 'true') {
     const { limit = 9, offset = 0 } = params;
 
     await new Promise(resolve => setTimeout(resolve, 300));
@@ -11,8 +11,8 @@ if (process.env.NEXT_PUBLIC_USE_MOCK_DATA === 'true') {
     const paginatedArticles = mockPosts.articles.slice(offset, offset + limit);
 
     return {
-      articles: paginatedArticles, 
-      articlesCount: mockPosts.articles.length, 
+      articles: paginatedArticles,
+      articlesCount: mockPosts.articles.length,
     };
   }
   return apiClient
@@ -22,7 +22,7 @@ if (process.env.NEXT_PUBLIC_USE_MOCK_DATA === 'true') {
 
 export const getArticleBySlug = async (slug: string): Promise<{ article: Article }> => {
   if (process.env.NEXT_PUBLIC_USE_MOCK_DATA === 'true') {
-    
+
     await new Promise(resolve => setTimeout(resolve, 200));
 
     const foundArticle = mockPosts.articles.find(post => post.slug === slug);

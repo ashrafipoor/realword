@@ -1,4 +1,3 @@
-// /src/features/posts/components/PostList.tsx
 'use client';
 
 import React from 'react';
@@ -6,7 +5,6 @@ import PostCard from './PostCard';
 import { Grid, Container } from '@mui/material';
 import { Article } from '../types';
 
-// تعریف Props برای کامپوننت
 interface PostListProps {
     posts: Article[];
 }

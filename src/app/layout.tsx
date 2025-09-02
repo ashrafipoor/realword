@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
-import type { ReactNode } from "react";
 import Header from "@/components/layout/Header";
 
 const APP_NAME = "Blogify";

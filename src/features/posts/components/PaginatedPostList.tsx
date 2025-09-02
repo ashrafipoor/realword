@@ -9,7 +9,6 @@ import { Pagination, Box, CircularProgress, Typography } from '@mui/material';
 
 const PAGE_SIZE = 9;
 
-// کامپوننت دیتای اولیه را به عنوان props می‌پذیرد
 interface PaginatedPostListProps {
   initialPosts: Article[];
   initialTotalCount: number;
@@ -18,7 +17,7 @@ interface PaginatedPostListProps {
 export default function PaginatedPostList({ initialPosts, initialTotalCount }: PaginatedPostListProps) {
   const [posts, setPosts] = useState<Article[]>(initialPosts);
   const [pageCount, setPageCount] = useState(Math.ceil(initialTotalCount / PAGE_SIZE));
-  const [isLoading, setIsLoading] = useState(false); // در بارگذاری اولیه loading نداریم
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const searchParams = useSearchParams();
@@ -26,7 +25,6 @@ export default function PaginatedPostList({ initialPosts, initialTotalCount }: P
   const currentPage = Number(searchParams.get('page')) || 1;
 
   useEffect(() => {
-    // فقط برای صفحات غیر از صفحه اول دیتا را واکشی می‌کنیم
     if (currentPage > 1) {
       const fetchPosts = async () => {
         setIsLoading(true);
@@ -37,7 +35,7 @@ export default function PaginatedPostList({ initialPosts, initialTotalCount }: P
           setPosts(response.articles);
           setPageCount(Math.ceil(response.articlesCount / PAGE_SIZE));
         } catch (err) {
-          setError('خطا در بارگذاری مقالات.'+err);
+          setError('load error : ' + err);
         } finally {
           setIsLoading(false);
         }
@@ -61,7 +59,7 @@ export default function PaginatedPostList({ initialPosts, initialTotalCount }: P
       ) : (
         <PostList posts={posts} />
       )}
-      
+
       <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}>
         <Pagination
           count={pageCount}

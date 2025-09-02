@@ -1,4 +1,3 @@
-// /src/features/posts/components/PostCard.tsx
 'use client';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import React from 'react';

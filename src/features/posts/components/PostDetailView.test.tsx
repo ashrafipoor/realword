@@ -3,15 +3,14 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import PostDetailView from './PostDetailView';
 import { Article } from '../types';
 
-// 1. Mock the next/navigation module
-const mockedRouterBack = jest.fn(); // This is our spy function
+
+const mockedRouterBack = jest.fn();
 jest.mock('next/navigation', () => ({
   useRouter: () => ({
-    back: mockedRouterBack, // We provide our spy function here
+    back: mockedRouterBack,
   }),
 }));
 
-// Mock data for the article prop
 const mockArticle: Article = {
   slug: 'test-article',
   title: 'A Detailed Test Article',
@@ -32,15 +31,12 @@ const mockArticle: Article = {
 
 describe('PostDetailView Component', () => {
   it('should call router.back when the back button is clicked', () => {
-    // Arrange: Render the component
     render(<PostDetailView article={mockArticle} />);
 
-    // Act: Find the button and simulate a click
     const backButton = screen.getByRole('button', { name: /Back to Posts/i });
     fireEvent.click(backButton);
 
-    // Assert: Check if our mock function was called
     expect(mockedRouterBack).toHaveBeenCalled();
-    expect(mockedRouterBack).toHaveBeenCalledTimes(1); // Optional: be more specific
+    expect(mockedRouterBack).toHaveBeenCalledTimes(1); 
   });
 });

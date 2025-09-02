@@ -31,9 +31,7 @@ export default function Header() {
           <Button color="inherit" component={Link} href="/posts">
             Posts
           </Button>
-          <Button color="inherit" component={Link} href="/login">
-            Login
-          </Button>
+      
         </Toolbar>
       </Container>
     </AppBar>
